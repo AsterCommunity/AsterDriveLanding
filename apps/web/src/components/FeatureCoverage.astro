@@ -1,0 +1,40 @@
+---
+import { type Lang, t } from "@/i18n/ui";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const m = t(lang);
+---
+
+<section id="coverage" class="mx-auto max-w-6xl scroll-mt-20 px-6 py-24">
+	<h2 class="max-w-2xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+		{m.coverage.title}
+	</h2>
+	<p class="mt-5 max-w-2xl leading-relaxed text-muted-foreground">
+		{m.coverage.subtitle}
+	</p>
+
+	<div class="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+		{
+			m.coverage.groups.map((group) => (
+				<div>
+					<h3 class="text-sm font-medium">{group.title}</h3>
+					<ul class="mt-4 space-y-2.5">
+						{group.items.map((item) => (
+							<li class="flex items-baseline gap-2.5 text-sm text-muted-foreground">
+								<span
+									class="size-1 shrink-0 translate-y-[-2px] rounded-full bg-primary"
+									aria-hidden="true"
+								></span>
+								<span>{item}</span>
+							</li>
+						))}
+					</ul>
+				</div>
+			))
+		}
+	</div>
+</section>

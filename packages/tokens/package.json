@@ -1,0 +1,13 @@
+{
+	"name": "@asterdrive/tokens",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"license": "MIT OR Apache-2.0",
+	"exports": {
+		"./css": "./base.css"
+	},
+	"files": [
+		"base.css"
+	]
+}

@@ -1,0 +1,63 @@
+---
+import { Image } from "astro:assets";
+import screenshotZh from "@/assets/screenshots/Screenshot-Chinese.webp";
+import screenshotEn from "@/assets/screenshots/Screenshot-English.webp";
+import { docsUrl, GITHUB_URL, type Lang, t } from "@/i18n/ui";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const m = t(lang);
+const screenshot = lang === "zh" ? screenshotZh : screenshotEn;
+---
+
+<section class="mx-auto max-w-6xl px-6 pt-20 lg:pt-28">
+	<div class="mx-auto max-w-3xl text-center">
+		<h1
+			class="text-4xl leading-[1.1] font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl"
+		>
+			{m.hero.title}
+		</h1>
+		<p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+			{m.hero.subtitle}
+		</p>
+		<div class="mt-9 flex flex-wrap items-center justify-center gap-3">
+			<a
+				href={docsUrl(lang, "/start/quick-trial/")}
+				class="inline-flex h-11 items-center rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+			>
+				{m.hero.primaryCta}
+			</a>
+			<a
+				href={GITHUB_URL}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="inline-flex h-11 items-center rounded-lg bg-surface-2 px-6 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+			>
+				{m.hero.secondaryCta}
+			</a>
+		</div>
+	</div>
+
+	{/* 第一眼就要看到产品长什么样：全宽真实截图，底部 fade 融入背景 */}
+	<div class="hero-rise relative mt-16">
+		<div
+			class="overflow-hidden rounded-t-2xl shadow-2xl shadow-black/10 dark:shadow-black/40 [mask-image:linear-gradient(to_bottom,black_72%,transparent)]"
+		>
+			<Image
+				src={screenshot}
+				alt={m.hero.screenshotAlt}
+				widths={[640, 960, 1280, 1600]}
+				sizes="(max-width: 1152px) 100vw, 1152px"
+				class="h-auto w-full"
+				loading="eager"
+				fetchpriority="high"
+			/>
+		</div>
+		<p class="mt-4 text-center text-xs text-muted-foreground">
+			{m.hero.screenshotCaption}
+		</p>
+	</div>
+</section>

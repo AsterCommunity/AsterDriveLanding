@@ -1,0 +1,101 @@
+---
+import "@/styles/global.css";
+import { defaultLang, type Lang, localizedPath, t } from "@/i18n/ui";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const messages = t(lang);
+const { title, description } = messages.meta;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const enUrl = new URL(localizedPath("en"), Astro.site);
+const zhUrl = new URL(localizedPath("zh"), Astro.site);
+const ogImage = new URL("/og.png", Astro.site);
+
+const jsonLd = {
+	"@context": "https://schema.org",
+	"@type": "SoftwareApplication",
+	name: "AsterDrive",
+	applicationCategory: "DeveloperApplication",
+	operatingSystem: "Linux, Docker",
+	description,
+	url: "https://astercosm.com",
+	downloadUrl: "https://github.com/AsterCommunity/AsterDrive",
+	license: [
+		"https://opensource.org/license/mit",
+		"https://www.apache.org/licenses/LICENSE-2.0",
+	],
+	offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
+	author: {
+		"@type": "Organization",
+		name: "AsterCommunity",
+		url: "https://github.com/AsterCommunity",
+	},
+};
+---
+
+<!doctype html>
+<html lang={lang === "zh" ? "zh-CN" : "en"}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+
+		<link rel="canonical" href={canonical} />
+		<link rel="alternate" hreflang="en" href={enUrl} />
+		<link rel="alternate" hreflang="zh-CN" href={zhUrl} />
+		<link rel="alternate" hreflang="x-default" href={enUrl} />
+
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="AsterDrive" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:locale" content={lang === "zh" ? "zh_CN" : "en_US"} />
+		<meta name="twitter:card" content="summary_large_image" />
+
+		<script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+
+		{/* 主题：localStorage 手动覆盖 > 跟随系统；无覆盖时监听系统变化。inline 防 FOUC */}
+		<script is:inline>
+			(() => {
+				const stored = localStorage.getItem("theme");
+				const systemDark = matchMedia("(prefers-color-scheme: dark)").matches;
+				document.documentElement.classList.toggle(
+					"dark",
+					stored ? stored === "dark" : systemDark,
+				);
+			})();
+		</script>
+		{
+			/* 语言自动切换：仅默认语言页探测。显式手动选择（写 localStorage）优先；
+			   未选择过时按浏览器语言跳一次，不写记录，把选择权留给人 */
+		}
+		{
+			lang === defaultLang && (
+				<script is:inline>
+					(() => {
+						const pref = localStorage.getItem("lang");
+						if (pref === "zh") {
+							location.replace("/zh/");
+							return;
+						}
+						if (!pref && navigator.language.toLowerCase().startsWith("zh")) {
+							location.replace("/zh/");
+						}
+					})();
+				</script>
+			)
+		}
+	</head>
+	<body>
+		<slot />
+	</body>
+</html>
