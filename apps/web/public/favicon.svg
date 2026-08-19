@@ -2,6 +2,7 @@
   <title>AsterDrive App Icon</title>
 
   <defs>
+    <!-- Mask to cut gaps in the back half of the orbital ring -->
     <mask id="mask-orbit-back">
       <rect width="100%" height="100%" fill="white" />
       <path d="M 106 406 L 256 106 L 406 406"
@@ -11,6 +12,7 @@
             fill="black" stroke="black" stroke-width="16" stroke-linejoin="round" />
     </mask>
 
+    <!-- Mask to cut gaps in the 'A' and Star where the front orbital ring crosses them -->
     <mask id="mask-a-star">
       <rect width="100%" height="100%" fill="white" />
       <path d="M 406 296 A 150 50 0 0 1 106 296"
@@ -18,12 +20,15 @@
     </mask>
   </defs>
 
-  <circle cx="256" cy="256" r="256" fill="#0F172A" />
+  <!-- 1. Deep Slate Square Badge Background（圆形 → 正方形的本地变体） -->
+  <rect width="512" height="512" rx="64" fill="#0F172A" />
 
+  <!-- 2. Orbit (Back Half) - Goes behind the structure -->
   <path d="M 106 296 A 150 50 0 0 1 406 296"
         fill="none" stroke="#3B82F6" stroke-width="16"
         stroke-linecap="round" mask="url(#mask-orbit-back)" />
 
+  <!-- 3. Core Geometry (The 'A' and the Star) - Masked by the front orbit -->
   <g mask="url(#mask-a-star)">
     <path d="M 106 406 L 256 106 L 406 406"
           fill="none" stroke="#F8FAFC" stroke-width="40"
@@ -32,6 +37,7 @@
           fill="#3B82F6" />
   </g>
 
+  <!-- 4. Orbit (Front Half) - Loops over the structure to lock it in -->
   <path d="M 406 296 A 150 50 0 0 1 106 296"
         fill="none" stroke="#3B82F6" stroke-width="16" stroke-linecap="round" />
 </svg>

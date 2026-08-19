@@ -28,6 +28,7 @@ export const connectors: Connector[] = [
 		},
 		badgeRgb: [16, 185, 129],
 		glyph: "L",
+		logo: "/connectors/local-disk.svg",
 	},
 	{
 		id: "asterdrive.storage.s3",
@@ -104,6 +105,7 @@ export const connectors: Connector[] = [
 		},
 		badgeRgb: [139, 92, 246],
 		glyph: "SF",
+		logo: "/connectors/sftp-server.svg",
 	},
 	{
 		id: "asterdrive.storage.remote",
@@ -114,5 +116,6 @@ export const connectors: Connector[] = [
 		},
 		badgeRgb: [245, 158, 11],
 		glyph: "R",
+		logo: "/connectors/asterfollower.svg",
 	},
 ];

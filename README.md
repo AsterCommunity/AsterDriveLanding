@@ -38,6 +38,9 @@ bun run check     # biome + astro check
 | `apps/web/src/assets/screenshots/` | `assets/Readme/` |
 | `apps/web/public/.well-known/security.txt` | `docs/public/.well-known/security.txt` |
 | `apps/web/src/i18n/connectors.ts` | `docs/generated/storage-connectors.json` + `src/storage/connectors/*.rs`（badge_rgb） |
+| `apps/web/public/favicon.svg` | `frontend-panel/public/favicon.svg` 的**本地变体**（背景圆→方，rx=64）；源图标改版时需手工同步 |
+| `apps/web/public/connectors/asterfollower.svg` | landing 自绘（应用图标 + 琥珀色跟随卫星），非 AsterDrive 仓库素材 |
+| `apps/web/public/connectors/local-disk.svg` / `sftp-server.svg` | landing 自绘（与应用图标同一语言：方形石板底 + 白色结构 + 蓝色 accent） |
 
 ## License
 
