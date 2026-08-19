@@ -44,8 +44,6 @@ const en = {
 		primaryCta: "Quick start",
 		secondaryCta: "Star on GitHub",
 		screenshotAlt: "AsterDrive web panel screenshot",
-		screenshotCaption:
-			"Clean and calm, with a warm dark theme and full keyboard control — the panel doesn't fight you.",
 	},
 	pillars: {
 		title: "Built around what a file service should be",
@@ -77,17 +75,20 @@ const en = {
 		groups: [
 			{
 				title: "File management",
+				body: "The daily drive work: browse, search, preview, edit, and recover when things go wrong.",
 				items: [
 					"Folder tree & breadcrumbs",
 					"Full-text search",
 					"Batch operations",
 					"Thumbnails & previews",
 					"Monaco text editing",
+					"Full keyboard navigation",
 					"Version history & trash",
 				],
 			},
 			{
 				title: "Sharing & workspaces",
+				body: "Team space with boundaries, share links with rules — password, expiry, download limits.",
 				items: [
 					"Personal & team workspaces",
 					"Public shares with password & expiry",
@@ -98,6 +99,7 @@ const en = {
 			},
 			{
 				title: "Access & editing",
+				body: "Open files from anywhere: the browser, a WebDAV mount, or your Office suite.",
 				items: [
 					"WebDAV with scoped accounts",
 					"Office editing via WOPI",
@@ -107,6 +109,7 @@ const en = {
 			},
 			{
 				title: "Operations",
+				body: "You run it, so you can see it: health, audit, tasks, and diagnostics built in.",
 				items: [
 					"Health endpoints & doctor",
 					"Background task records",
@@ -198,7 +201,6 @@ const zh: Messages = {
 		primaryCta: "快速开始",
 		secondaryCta: "GitHub 加星",
 		screenshotAlt: "AsterDrive Web 面板截图",
-		screenshotCaption: "干净、安静，暖色暗夜主题加全键盘操作——面板不和你作对。",
 	},
 	pillars: {
 		title: "围绕文件服务本该有的样子构建",
@@ -229,17 +231,20 @@ const zh: Messages = {
 		groups: [
 			{
 				title: "文件管理",
+				body: "每天的文件活：浏览、搜索、预览、编辑，出了岔子还能找回来。",
 				items: [
 					"目录树与面包屑",
 					"全文搜索",
 					"批量操作",
 					"缩略图与预览",
 					"Monaco 文本编辑",
+					"全键盘导航",
 					"版本历史与回收站",
 				],
 			},
 			{
 				title: "分享与工作空间",
+				body: "有边界的团队空间，有规矩的分享链接——密码、过期时间、下载限制。",
 				items: [
 					"个人与团队工作空间",
 					"密码与过期时间的公开分享",
@@ -250,6 +255,7 @@ const zh: Messages = {
 			},
 			{
 				title: "接入与编辑",
+				body: "从任何地方打开文件：浏览器、WebDAV 挂载，或者你的 Office 套件。",
 				items: [
 					"限定根目录的 WebDAV",
 					"WOPI 在线编辑 Office",
@@ -259,6 +265,7 @@ const zh: Messages = {
 			},
 			{
 				title: "运维",
+				body: "系统是你自己跑的，所以你看得见：健康、审计、任务、诊断全部内置。",
 				items: [
 					"健康端点与 doctor",
 					"后台任务记录",

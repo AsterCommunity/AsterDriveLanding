@@ -51,6 +51,9 @@ const jsonLd = {
 		<link rel="alternate" hreflang="x-default" href={enUrl} />
 
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf9fb" />
+		<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a1815" />
 
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content="AsterDrive" />
@@ -66,6 +69,7 @@ const jsonLd = {
 		{/* 主题：localStorage 手动覆盖 > 跟随系统；无覆盖时监听系统变化。inline 防 FOUC */}
 		<script is:inline>
 			(() => {
+				document.documentElement.classList.add("js");
 				const stored = localStorage.getItem("theme");
 				const systemDark = matchMedia("(prefers-color-scheme: dark)").matches;
 				document.documentElement.classList.toggle(
@@ -97,5 +101,23 @@ const jsonLd = {
 	</head>
 	<body>
 		<slot />
+		{/* 区块滚动入场：一次性 fade-up，reduced-motion 时整段不启用（CSS 侧同款门槛） */}
+		<script>
+			(() => {
+				if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+				const io = new IntersectionObserver(
+					(entries) => {
+						for (const e of entries) {
+							if (e.isIntersecting) {
+								e.target.classList.add("revealed");
+								io.unobserve(e.target);
+							}
+						}
+					},
+					{ threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
+				);
+				document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
+			})();
+		</script>
 	</body>
 </html>

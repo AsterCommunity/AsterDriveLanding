@@ -1,7 +1,9 @@
 ---
 import { Image } from "astro:assets";
-import screenshotZh from "@/assets/screenshots/Screenshot-Chinese.webp";
-import screenshotEn from "@/assets/screenshots/Screenshot-English.webp";
+import heroDarkEn from "@/assets/scenes/hero-dark-en.webp";
+import heroDarkZh from "@/assets/scenes/hero-dark-zh.webp";
+import heroLightEn from "@/assets/scenes/hero-light-en.webp";
+import heroLightZh from "@/assets/scenes/hero-light-zh.webp";
 import { docsUrl, GITHUB_URL, type Lang, t } from "@/i18n/ui";
 
 interface Props {
@@ -10,7 +12,8 @@ interface Props {
 
 const { lang } = Astro.props;
 const m = t(lang);
-const screenshot = lang === "zh" ? screenshotZh : screenshotEn;
+const heroLight = lang === "zh" ? heroLightZh : heroLightEn;
+const heroDark = lang === "zh" ? heroDarkZh : heroDarkEn;
 ---
 
 <section class="mx-auto max-w-6xl px-6 pt-20 lg:pt-28">
@@ -41,23 +44,30 @@ const screenshot = lang === "zh" ? screenshotZh : screenshotEn;
 		</div>
 	</div>
 
-	{/* 第一眼就要看到产品长什么样：全宽真实截图，底部 fade 融入背景 */}
+	{/* 第一眼就要看到产品长什么样：全宽真实截图，底部 fade 融入背景。
+	    亮主题用亮色面板截图，暗主题用 D9 暖夜色实拍（沙盒实例截取） */}
 	<div class="hero-rise relative mt-16">
 		<div
-			class="overflow-hidden rounded-t-2xl shadow-2xl shadow-black/10 dark:shadow-black/40 [mask-image:linear-gradient(to_bottom,black_72%,transparent)]"
+			class="overflow-hidden rounded-t-2xl [mask-image:linear-gradient(to_bottom,black_72%,transparent)] [filter:drop-shadow(0_24px_48px_rgba(0,0,0,0.18))] dark:[filter:drop-shadow(0_24px_56px_rgba(0,0,0,0.55))]"
 		>
 			<Image
-				src={screenshot}
+				src={heroLight}
 				alt={m.hero.screenshotAlt}
 				widths={[640, 960, 1280, 1600]}
 				sizes="(max-width: 1152px) 100vw, 1152px"
-				class="h-auto w-full"
+				class="h-auto w-full dark:hidden"
+				loading="eager"
+				fetchpriority="high"
+			/>
+			<Image
+				src={heroDark}
+				alt={m.hero.screenshotAlt}
+				widths={[640, 960, 1280, 1600]}
+				sizes="(max-width: 1152px) 100vw, 1152px"
+				class="hidden h-auto w-full dark:block"
 				loading="eager"
 				fetchpriority="high"
 			/>
 		</div>
-		<p class="mt-4 text-center text-xs text-muted-foreground">
-			{m.hero.screenshotCaption}
-		</p>
 	</div>
 </section>

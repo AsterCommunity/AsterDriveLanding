@@ -35,12 +35,27 @@ bun run check     # biome + astro check
 | --- | --- |
 | `apps/web/public/brand/` | `frontend-panel/public/static/asterdrive/` |
 | `apps/web/public/connectors/` | `frontend-panel/public/static/storage/`（厂商 logo，后期统一徽标后随源更新） |
-| `apps/web/src/assets/screenshots/` | `assets/Readme/` |
 | `apps/web/public/.well-known/security.txt` | `docs/public/.well-known/security.txt` |
 | `apps/web/src/i18n/connectors.ts` | `docs/generated/storage-connectors.json` + `src/storage/connectors/*.rs`（badge_rgb） |
 | `apps/web/public/favicon.svg` | `frontend-panel/public/favicon.svg` 的**本地变体**（背景圆→方，rx=64）；源图标改版时需手工同步 |
 | `apps/web/public/connectors/asterfollower.svg` | landing 自绘（应用图标 + 琥珀色跟随卫星），非 AsterDrive 仓库素材 |
 | `apps/web/public/connectors/local-disk.svg` / `sftp-server.svg` | landing 自绘（与应用图标同一语言：方形石板底 + 白色结构 + 蓝色 accent） |
+
+## 截图资产管线（一键更新）
+
+`apps/web/src/assets/scenes/` 下全部 UI 截图（hero 亮/暗 × en/zh + 四场景 × en/zh）
+由 `apps/web/scripts/capture-scenes.mts` 生成。前端更新后一键刷新：
+
+```bash
+# 1. 在 AsterDrive 仓库重新构建（前端 + 后端，二进制内嵌新前端）
+cd frontend-panel && bun run build && cd .. && cargo build
+
+# 2. 跑管线：复制二进制到临时目录 → 起沙盒实例 → 初始化 → 造演示数据
+#    → 定时截屏 → 输出 webp → 清理回收
+bun run capture:scenes -- --binary /path/to/AsterDrive/target/debug/aster_drive
+```
+
+`--keep` 保留临时工作目录（调试用）；`--port N` 指定起始端口。
 
 ## License
 

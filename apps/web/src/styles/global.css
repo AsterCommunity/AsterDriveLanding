@@ -69,4 +69,18 @@ body {
 	.hero-rise {
 		animation: hero-rise 0.7s ease-out both;
 	}
+
+	/* 区块滚动入场：只在 JS 可用时先隐藏，无 JS 直接可见 */
+	.js [data-reveal] {
+		opacity: 0;
+		transform: translateY(14px);
+		transition:
+			opacity 0.55s ease-out,
+			transform 0.55s ease-out;
+	}
+
+	.js [data-reveal].revealed {
+		opacity: 1;
+		transform: none;
+	}
 }

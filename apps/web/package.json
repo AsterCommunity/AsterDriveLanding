@@ -8,7 +8,8 @@
 		"dev": "astro dev",
 		"build": "astro build",
 		"preview": "astro preview",
-		"check": "astro check"
+		"check": "astro check",
+		"capture:scenes": "bun run scripts/capture-scenes.mts"
 	},
 	"dependencies": {
 		"@asterdrive/tokens": "workspace:*",
@@ -24,6 +25,7 @@
 		"@tailwindcss/vite": "^4.3.3",
 		"@types/react": "^19.2.18",
 		"@types/react-dom": "^19.2.4",
+		"playwright": "^1.62.1",
 		"sharp": "^0.35.3",
 		"tailwindcss": "^4.3.3",
 		"typescript": "^6"

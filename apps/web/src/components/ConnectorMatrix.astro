@@ -10,7 +10,7 @@ const { lang } = Astro.props;
 const m = t(lang);
 ---
 
-<section id="storage" class="scroll-mt-20 bg-surface-2">
+<section id="storage" data-reveal class="scroll-mt-20 bg-surface-2">
 	<div class="mx-auto max-w-6xl px-6 py-24">
 		<h2 class="max-w-2xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
 			{m.connectors.title}
@@ -22,7 +22,7 @@ const m = t(lang);
 		<div class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 			{
 				connectors.map((c) => (
-					<div class="rounded-xl bg-surface-3 p-5">
+					<div class="rounded-xl bg-surface-3 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/10 dark:hover:shadow-black/30">
 						<div class="flex items-center gap-3">
 							{c.logo ? (
 								<img
