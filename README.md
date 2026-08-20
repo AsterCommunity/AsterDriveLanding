@@ -1,6 +1,7 @@
 # asterdrive-landing
 
-AsterDrive 的产品落地页 monorepo —— [astercosm.com](https://astercosm.com) 主站。
+AsterDrive 的产品落地页 monorepo —— [drive.astercosm.com](https://drive.astercosm.com) 主站，
+文档站是 [drive.docs.astercosm.com](https://drive.docs.astercosm.com)。
 
 Astro 静态站点 + React 交互岛，视觉基于 AsterDrive D9 无框化设计体系。
 
@@ -24,8 +25,8 @@ bun run check     # biome + astro check
 
 ## 部署
 
-`main` 分支推送后由 GitHub Actions 构建并发布到 GitHub Pages（`astercosm.com`，
-见 `apps/web/public/CNAME`）。
+`main` 分支推送后由 GitHub Actions 构建并发布到 GitHub Pages（`drive.astercosm.com`，
+见 `apps/web/public/CNAME`；文档站发布到 `drive.docs.astercosm.com`）。
 
 ## 素材同步约定
 

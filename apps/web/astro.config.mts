@@ -4,7 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-	site: "https://astercosm.com",
+	site: "https://drive.astercosm.com",
 	integrations: [
 		react(),
 		sitemap({

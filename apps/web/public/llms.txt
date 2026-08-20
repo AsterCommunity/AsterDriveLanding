@@ -7,11 +7,11 @@
 ## Canonical sources
 
 - Product overview and source: https://github.com/AsterCommunity/AsterDrive
-- Documentation (English): https://drive.astercosm.com/en/
-- 中文文档: https://drive.astercosm.com/
-- Quick start: https://drive.astercosm.com/en/start/quick-trial/
-- Docker deployment: https://drive.astercosm.com/en/deploy/docker/
-- Storage backends: https://drive.astercosm.com/en/admin/storage-backends/
+- Documentation (English): https://drive.docs.astercosm.com/en/
+- 中文文档: https://drive.docs.astercosm.com/
+- Quick start: https://drive.docs.astercosm.com/en/start/quick-trial/
+- Docker deployment: https://drive.docs.astercosm.com/en/deploy/docker/
+- Storage backends: https://drive.docs.astercosm.com/en/admin/storage-backends/
 - Security policy: https://github.com/AsterCommunity/AsterDrive/security
 
 ## Key facts

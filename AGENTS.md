@@ -1,6 +1,7 @@
 # asterdrive-landing
 
-AsterDrive 的产品落地页 monorepo —— [astercosm.com](https://astercosm.com) 主站。
+AsterDrive 的产品落地页 monorepo —— [drive.astercosm.com](https://drive.astercosm.com) 主站，
+文档站是 [drive.docs.astercosm.com](https://drive.docs.astercosm.com)。
 营销与品牌门面，不是产品仓库；产品代码和文档站在 [AsterDrive](https://github.com/AsterCommunity/AsterDrive)。
 
 ## 硬约束
@@ -45,8 +46,8 @@ bun run capture:scenes -- --binary /path/to/aster_drive   # 截图资产管线�
 
 ## 部署
 
-`main` 分支推送后由 GitHub Actions 构建并发布到 GitHub Pages（`astercosm.com`，
-CNAME 在 `apps/web/public/CNAME`）。不手动编辑生成产物；DNS 与 Pages 设置由仓库所有者手工管理。
+`main` 分支推送后由 GitHub Actions 构建并发布到 GitHub Pages（`drive.astercosm.com`，
+CNAME 在 `apps/web/public/CNAME`；文档站发布到 `drive.docs.astercosm.com`）。不手动编辑生成产物；DNS 与 Pages 设置由仓库所有者手工管理。
 
 ## License
 

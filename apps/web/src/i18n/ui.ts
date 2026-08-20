@@ -11,7 +11,7 @@ export const GITHUB_URL = "https://github.com/AsterCommunity/AsterDrive";
 /** docs 站 zh 在根、en 在 /en/ 前缀下 */
 export function docsUrl(lang: Lang, path: string): string {
 	const prefix = lang === "zh" ? "" : "/en";
-	return `https://drive.astercosm.com${prefix}${path}`;
+	return `https://drive.docs.astercosm.com${prefix}${path}`;
 }
 
 /** 站内语言切换目标路径 */
