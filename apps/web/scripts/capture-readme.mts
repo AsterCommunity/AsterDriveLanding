@@ -9,7 +9,7 @@
  * 输出到 ../../AsterDrive/assets/Readme/，webp 转换由仓库侧自行处理。
  */
 
-import { spawn } from "node:child_process";
+import { execFile, spawn } from "node:child_process";
 import {
 	copyFileSync,
 	existsSync,
@@ -18,8 +18,10 @@ import {
 	writeFileSync,
 } from "node:fs";
 import { resolve } from "node:path";
+import { promisify } from "node:util";
 import { type Browser, chromium } from "playwright";
-import sharp from "sharp";
+
+const execFileAsync = promisify(execFile);
 
 /* ---------------- 参数 ---------------- */
 
@@ -101,9 +103,14 @@ async function generateDemoFiles(dir: string) {
 	];
 	for (const s of scenes) {
 		const svg = `<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${s.bg[0]}"/><stop offset="1" stop-color="${s.bg[1]}"/></linearGradient></defs><rect width="800" height="600" fill="url(#g)"/>${s.shape}</svg>`;
-		await sharp(Buffer.from(svg))
-			.jpeg({ quality: 88 })
-			.toFile(`${dir}/${s.name}`);
+		const svgPath = `${dir}/${s.name.replace(/\.jpg$/, ".svg")}`;
+		writeFileSync(svgPath, svg);
+		await execFileAsync("magick", [
+			svgPath,
+			"-quality",
+			"88",
+			`${dir}/${s.name}`,
+		]);
 	}
 	writeFileSync(
 		`${dir}/Welcome.md`,

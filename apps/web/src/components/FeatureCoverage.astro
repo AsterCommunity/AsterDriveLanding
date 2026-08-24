@@ -1,5 +1,4 @@
 ---
-import { Image } from "astro:assets";
 import showcaseAdminEn from "@/assets/scenes/showcase-admin-en.webp";
 import showcaseAdminZh from "@/assets/scenes/showcase-admin-zh.webp";
 import showcaseEditorEn from "@/assets/scenes/showcase-editor-en.webp";
@@ -92,11 +91,11 @@ const sceneImages =
 					<div class="relative aspect-[8/5] overflow-hidden rounded-2xl bg-surface-2 shadow-2xl shadow-black/10 dark:shadow-black/40">
 						{
 							sceneImages.map((img, i) => (
-								<Image
-									src={img}
+								<img
+									src={img.src}
 									alt={`${m.coverage.groups[i]?.title} — AsterDrive UI`}
-									widths={[720, 1080, 1440]}
-									sizes="(max-width: 1152px) 50vw, 560px"
+									width={1440}
+									height={900}
 									class="absolute inset-0 h-full w-full object-cover object-top opacity-0 transition-opacity duration-500 [&[data-active]]:opacity-100"
 									data-image
 									data-active={i === 0 ? "" : undefined}

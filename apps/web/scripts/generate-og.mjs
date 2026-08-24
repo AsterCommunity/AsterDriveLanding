@@ -1,27 +1,26 @@
 /**
- * 生成 public/og.png（1200×630）：应用图标底色（深石板 #0F172A）+ 居中 wordmark。
+ * 生成 public/og.png（1200x630）：应用图标底色（深石板 #0F172A）+ 居中 wordmark。
  * wordmark 更新后重跑：bun run scripts/generate-og.mjs
  */
-import sharp from "sharp";
+import { readFileSync } from "node:fs";
+import { Resvg } from "@resvg/resvg-js";
 
 const W = 1200;
 const H = 630;
 
-/** 应用图标底色（#0F172A） */
-const ICON_SLATE = { r: 15, g: 23, b: 42 };
+const wordmark = readFileSync("public/brand/asterdrive-light.svg", "utf8")
+	.replace(/^<\?xml[^>]*>\s*/, "")
+	.replace(/^<!--[^>]*-->\s*/, "")
+	.replace(/^<svg[^>]*>/, "")
+	.replace(/<\/svg>\s*$/, "");
+const ogSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+<rect width="${W}" height="${H}" fill="#0f172a"/>
+<svg x="${(W - 560) / 2}" y="${(H - 219) / 2}" width="560" height="219" viewBox="0 0 3600 1408">${wordmark}</svg>
+</svg>`;
 
-const wordmark = await sharp("public/brand/asterdrive-light.svg", {
-	density: 384,
-})
-	.resize({ width: 560 })
-	.png()
-	.toBuffer();
-
-await sharp({
-	create: { width: W, height: H, channels: 3, background: ICON_SLATE },
-})
-	.composite([{ input: wordmark, gravity: "center" }])
-	.png()
-	.toFile("public/og.png");
+await Bun.write(
+	"public/og.png",
+	Buffer.from(new Resvg(ogSvg).render().asPng()),
+);
 
 console.log("public/og.png generated");

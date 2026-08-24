@@ -57,6 +57,8 @@ bun run capture:scenes -- --binary /path/to/AsterDrive/target/debug/aster_drive
 ```
 
 `--keep` 保留临时工作目录（调试用）；`--port N` 指定起始端口。
+截图脚本使用本机 ImageMagick（`magick`）做 JPEG/WebP 格式转换；部署构建不需要图像处理运行时。
+Astro 的可选 `sharp` 槽位由根目录 override 指向 `@resvg/resvg-js`，避免解析带 LGPL libvips 的平台包。
 
 ## License
 

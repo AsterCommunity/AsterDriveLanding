@@ -1,5 +1,4 @@
 ---
-import { Image } from "astro:assets";
 import heroDarkEn from "@/assets/scenes/hero-dark-en.webp";
 import heroDarkZh from "@/assets/scenes/hero-dark-zh.webp";
 import heroLightEn from "@/assets/scenes/hero-light-en.webp";
@@ -50,20 +49,20 @@ const heroDark = lang === "zh" ? heroDarkZh : heroDarkEn;
 		<div
 			class="overflow-hidden rounded-t-2xl [mask-image:linear-gradient(to_bottom,black_72%,transparent)] [filter:drop-shadow(0_24px_48px_rgba(0,0,0,0.18))] dark:[filter:drop-shadow(0_24px_56px_rgba(0,0,0,0.55))]"
 		>
-			<Image
-				src={heroLight}
+			<img
+				src={heroLight.src}
 				alt={m.hero.screenshotAlt}
-				widths={[640, 960, 1280, 1600]}
-				sizes="(max-width: 1152px) 100vw, 1152px"
+				width={1440}
+				height={900}
 				class="h-auto w-full dark:hidden"
 				loading="eager"
 				fetchpriority="high"
 			/>
-			<Image
-				src={heroDark}
+			<img
+				src={heroDark.src}
 				alt={m.hero.screenshotAlt}
-				widths={[640, 960, 1280, 1600]}
-				sizes="(max-width: 1152px) 100vw, 1152px"
+				width={1440}
+				height={900}
 				class="hidden h-auto w-full dark:block"
 				loading="eager"
 				fetchpriority="high"

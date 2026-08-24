@@ -7,14 +7,14 @@
  * 流程（与手工采集一致）：
  *   1. 复制二进制到临时目录，写入沙盒配置，启动实例并等待 /health
  *   2. Playwright 走初始化：创建 admin → Local 存储向导 → 登录
- *   3. 生成演示文件（sharp 合成照片 + Markdown + txt），API 建目录、上传
+ *   3. 生成演示文件（SVG + ImageMagick 转 JPEG + Markdown + txt），API 建目录、上传
  *   4. 定时截屏：hero（亮/暗 × en/zh）+ 四场景（文件/分享/编辑器/管理端 × en/zh）
  *   5. 输出 webp 到 src/assets/scenes/，杀实例、清理临时目录
  *
  * 前端更新后：重新构建 AsterDrive（前端 + cargo build），再跑本脚本即可全量刷新。
  */
 
-import { spawn } from "node:child_process";
+import { execFile, spawn } from "node:child_process";
 import {
 	copyFileSync,
 	existsSync,
@@ -23,8 +23,10 @@ import {
 	writeFileSync,
 } from "node:fs";
 import { resolve } from "node:path";
+import { promisify } from "node:util";
 import { type Browser, chromium } from "playwright";
-import sharp from "sharp";
+
+const execFileAsync = promisify(execFile);
 
 /* ---------------- 参数 ---------------- */
 
@@ -102,9 +104,14 @@ async function generateDemoFiles(dir: string) {
 	];
 	for (const s of scenes) {
 		const svg = `<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${s.bg[0]}"/><stop offset="1" stop-color="${s.bg[1]}"/></linearGradient></defs><rect width="800" height="600" fill="url(#g)"/>${s.shape}</svg>`;
-		await sharp(Buffer.from(svg))
-			.jpeg({ quality: 88 })
-			.toFile(`${dir}/${s.name}`);
+		const svgPath = `${dir}/${s.name.replace(/\.jpg$/, ".svg")}`;
+		writeFileSync(svgPath, svg);
+		await execFileAsync("magick", [
+			svgPath,
+			"-quality",
+			"88",
+			`${dir}/${s.name}`,
+		]);
 	}
 	writeFileSync(
 		`${dir}/Welcome.md`,
@@ -408,9 +415,12 @@ async function main() {
 		jobs.push([`scene-admin-${lang}.png`, `showcase-admin-${lang}.webp`]);
 	}
 	for (const [src, dst] of jobs) {
-		await sharp(`${SHOTS_DIR}/${src}`)
-			.webp({ quality: 82 })
-			.toFile(`${SCENES_DIR}/${dst}`);
+		await execFileAsync("magick", [
+			`${SHOTS_DIR}/${src}`,
+			"-quality",
+			"82",
+			`${SCENES_DIR}/${dst}`,
+		]);
 	}
 	console.log(`→ ${jobs.length} webp written to src/assets/scenes/`);
 
