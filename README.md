@@ -1,4 +1,6 @@
 # asterdrive-landing
+[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2FAsterCommunity%2FAsterDriveLanding.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2FAsterCommunity%2FAsterDriveLanding?ref=badge_shield)
+
 
 AsterDrive 的产品落地页 monorepo —— [drive.astercosm.com](https://drive.astercosm.com) 主站，
 文档站是 [drive.docs.astercosm.com](https://drive.docs.astercosm.com)。
@@ -61,3 +63,6 @@ bun run capture:scenes -- --binary /path/to/AsterDrive/target/debug/aster_drive
 ## License
 
 MIT OR Apache-2.0, at your option.
+
+
+[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2FAsterCommunity%2FAsterDriveLanding.svg?type=large)](https://app.fossa.com/projects/git%2Bgithub.com%2FAsterCommunity%2FAsterDriveLanding?ref=badge_large)
